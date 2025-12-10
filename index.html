@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Device Info Viewer</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        max-width: 600px;
+        margin: 40px auto;
+        line-height: 1.6;
+    }
+    h2 {
+        text-align: center;
+    }
+    .box {
+        background: #f1f1f1;
+        padding: 20px;
+        border-radius: 8px;
+    }
+</style>
+</head>
+<body>
+<h2>Your Device Information</h2>
+<div class="box">
+    <p><strong>Operating System:</strong> <span id="os"></span></p>
+    <p><strong>User Agent:</strong> <span id="ua"></span></p>
+    <p><strong>Screen Resolution:</strong> <span id="screen"></span></p>
+    <p><strong>Language:</strong> <span id="lang"></span></p>
+    <p><strong>Public IP Address:</strong> <span id="ip">Loading...</span></p>
+</div>
+
+<script>
+// Basic browser info
+document.getElementById("os").textContent = navigator.platform;
+document.getElementById("ua").textContent = navigator.userAgent;
+document.getElementById("screen").textContent = `${screen.width} x ${screen.height}`;
+document.getElementById("lang").textContent = navigator.language;
+
+// Public IP address (from a safe public API)
+fetch("https://api.ipify.org?format=json")
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("ip").textContent = data.ip;
+    })
+    .catch(() => {
+        document.getElementById("ip").textContent = "Unable to fetch IP";
+    });
+</script>
+</body>
+</html>
